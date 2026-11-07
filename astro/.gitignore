@@ -29,6 +29,7 @@ pnpm-debug.log*
 # local settings
 .claude/settings.local.json
 .env.local
+.env.sentry-build-plugin
 
 
 # clone / reference-site research: screenshots, extracted assets, scratch captures
