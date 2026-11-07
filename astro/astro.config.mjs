@@ -2,6 +2,7 @@
 import { realpathSync } from "node:fs";
 import { dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import partytown from "@astrojs/partytown";
 import svelte from "@astrojs/svelte";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
@@ -53,6 +54,9 @@ export default defineConfig({
   ],
   integrations: [
     svelte(),
+    // Runs GTM in a web worker. The integration injects the loader into every <head> and copies the lib to /~partytown/.
+    // dataLayer.push is forwarded so page code can still push events from the main thread.
+    partytown({ config: { forward: ["dataLayer.push"] } }),
     // 404 is already left out by default; the filter keeps it that way if the page name changes.
     sitemap({
       filter: (page) => !/\/404\/?$/.test(page),

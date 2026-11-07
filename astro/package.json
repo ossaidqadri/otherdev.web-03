@@ -16,6 +16,7 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/partytown": "^2.1.9",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/svelte": "^9.1.1",
     "@tailwindcss/vite": "^4.3.3",

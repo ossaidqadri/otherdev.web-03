@@ -48,11 +48,12 @@ const organization = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>
+    {/* Google Tag Manager, run in a web worker by Partytown (integration in astro.config.mjs). */}
+    <script is:inline type="text/partytown">
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     </script>
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7TDG7B8"></script>
+    <script is:inline type="text/partytown" src="https://www.googletagmanager.com/gtm.js?id=GTM-M7TDG7B8"></script>
     <Seo
       title={title}
       description={description}
