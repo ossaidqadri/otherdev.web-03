@@ -3,7 +3,7 @@ import { realpathSync } from "node:fs";
 import { dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import partytown from "@astrojs/partytown";
-import sentry from "@sentry/astro";
+import { sentryAstro } from "@sentry/astro/integration";
 import svelte from "@astrojs/svelte";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
@@ -60,11 +60,14 @@ export default defineConfig({
     partytown({ config: { forward: ["dataLayer.push"] } }),
     // Browser errors only: the site is static, so there is no server runtime to instrument. Source maps upload on build
     // when SENTRY_AUTH_TOKEN is set (skipped otherwise); runtime options live in sentry.client.config.ts.
-    sentry({
+    sentryAstro({
       org: "other-dev",
       project: "otherdev-web",
       authToken: process.env.SENTRY_AUTH_TOKEN,
       enabled: { client: true, server: false },
+      // One release per deploy (Workers Builds injects the commit); falls back to git on a local build.
+      release: { name: process.env.WORKERS_CI_COMMIT_SHA },
+      bundleSizeOptimizations: { excludeDebugStatements: true },
     }),
     // 404 is already left out by default; the filter keeps it that way if the page name changes.
     sitemap({
