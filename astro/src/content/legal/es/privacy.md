@@ -1,7 +1,7 @@
 ---
 {
   "title": "Política de privacidad del sitio web",
-  "updated": "2026-10-27",
+  "updated": "2026-11-08",
   "description": "Política de privacidad del sitio web otherdev.com"
 }
 ---
@@ -15,6 +15,10 @@ Other Dev («nosotros») es un estudio digital con sede en Karachi, Pakistán. E
 No recopilamos nada de lo que escribes en este sitio: no tiene formularios de registro, contacto ni comentarios, ni cuentas.
 
 Medimos las visitas con Cloudflare Web Analytics. Registra las visualizaciones de página, los sitios de referencia, el país y los tiempos de rendimiento. No instala cookies, no crea un perfil tuyo ni te sigue entre sitios.
+
+También usamos Google Analytics, cargado mediante Google Tag Manager, para ver cómo se usa el sitio. Instala cookies (`_ga` y `_ga_*`) que reconocen un navegador que vuelve, y registra las páginas vistas, la ubicación aproximada y el tipo de dispositivo y de navegador. Google lo trata por cuenta nuestra y puede hacerlo fuera de Pakistán. Puedes bloquearlo con una extensión del navegador o desactivarlo en tools.google.com/dlpage/gaoptout.
+
+Cuando algo falla en el sitio, nuestro código envía un informe de error a Sentry, almacenado en la UE. Incluye la dirección de la página (sin lo que va después del ?), el tipo de navegador y de dispositivo, qué falló, los tiempos de carga y, como en cualquier solicitud, tu dirección IP. No enviamos cookies ni nada de lo que escribes, y lo usamos solo para encontrar y corregir fallos.
 
 Nuestro proveedor de alojamiento, Cloudflare, también ve tu dirección IP y los datos de tu navegador en sus registros normales del servidor, igual que en cualquier sitio web que aloja.
 

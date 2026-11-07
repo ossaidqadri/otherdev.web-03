@@ -1,7 +1,7 @@
 ---
 {
   "title": "Website Privacy Policy",
-  "updated": "2026-10-27"
+  "updated": "2026-11-08"
 }
 ---
 
@@ -14,6 +14,10 @@ Other Dev ("we", "us") is a digital studio based in Karachi, Pakistan. This poli
 We don't collect anything you type on this site: it has no sign-up, contact or comment forms, and no accounts.
 
 We measure visits with Cloudflare Web Analytics. It records page views, referrers, country and performance timings. It sets no cookies and does not build a profile of you or follow you across sites.
+
+We also use Google Analytics, loaded through Google Tag Manager, to see how the site is used. It sets cookies (`_ga` and `_ga_*`) that recognise a returning browser, and records pages viewed, approximate location, and device and browser type. Google processes this for us and may do so outside Pakistan. You can block it with a browser extension, or opt out at tools.google.com/dlpage/gaoptout.
+
+When something breaks on the site, our code sends an error report to Sentry, stored in the EU. It holds the page address (without anything after the ?), your browser and device type, what went wrong, page timings and, as with any request, your IP address. We don't send cookies or anything you type, and we use it only to find and fix faults.
 
 Our host, Cloudflare, also sees your IP address and browser details in its normal server logs, the same as for any website it serves.
 
