@@ -9,6 +9,8 @@ Sentry.init({
   enabled: import.meta.env.PROD,
   integrations: [Sentry.browserTracingIntegration(), Sentry.reportingObserverIntegration()],
   tracesSampleRate: 0.1,
+  // Messages get their own title instead of the "<anonymous>" frame they were sent from.
+  attachStacktrace: false,
   // Our own scripts only: drops errors from GTM's fallback scripts, extensions and injected code.
   allowUrls: [location.origin],
   // No cookies or query strings in reports.
@@ -24,6 +26,8 @@ addEventListener(
   (e) => {
     const el = e.target;
     if (!(el instanceof HTMLImageElement || el instanceof HTMLScriptElement || el instanceof HTMLLinkElement || el instanceof HTMLSourceElement || el instanceof HTMLMediaElement)) return;
+    // A <source> fires `error` when its media query doesn't match or a later source takes over; only the last one failing means nothing played.
+    if (el instanceof HTMLSourceElement && el.nextElementSibling instanceof HTMLSourceElement) return;
     const raw = el instanceof HTMLLinkElement ? el.href : el instanceof HTMLScriptElement ? el.src : ("currentSrc" in el && el.currentSrc) || el.src;
     if (!raw || !ours.some((o) => raw.startsWith(o)) || seen.has(raw)) return;
     seen.add(raw);
