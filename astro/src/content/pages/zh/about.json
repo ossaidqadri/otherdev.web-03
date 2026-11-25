@@ -13,6 +13,6 @@
   "teamHeading": "我们是一支跨学科团队，由充满好奇心的设计师、开发者和策略师组成。",
   "team": [
     { "name": "Kabeer Jaffri", "role": "联合创始人", "photo": { "src": "https://media.otherdev.com/site/team/kabeer.webp", "alt": "Kabeer Jaffri", "width": 900, "height": 1126 }, "linkedin": "https://www.linkedin.com/in/kabeerjaffri/", "email": "kabeer@otherdev.com", "bio": "Kabeer 负责 Other Dev 的工程工作，同时研究可解释机器学习。他带领初创企业与成熟企业的项目，从架构设计一路推进到部署上线。" },
-    { "name": "Ossaid Qadri", "role": "联合创始人", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "Ossaid 开发零售与企业级软件，同时担任 UCL 衍生公司 PolicySimAI 的首席创新官。他的修复已合并进 Astro 与 Payload CMS。" }
+    { "name": "Ossaid Qadri", "role": "联合创始人", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "Ossaid 开发零售与企业级软件，同时担任 UCL 衍生公司 PolicySimAI 的首席技术官。他的修复已合并进 Astro 与 Payload CMS。" }
   ]
 }

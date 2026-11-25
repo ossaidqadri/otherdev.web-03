@@ -13,6 +13,6 @@
   "teamHeading": "نحن فريق متعدد التخصصات من المصممين والمطورين والاستراتيجيين الفضوليين.",
   "team": [
     { "name": "Kabeer Jaffri", "role": "شريك مؤسس", "photo": { "src": "https://media.otherdev.com/site/team/kabeer.webp", "alt": "Kabeer Jaffri", "width": 900, "height": 1126 }, "linkedin": "https://www.linkedin.com/in/kabeerjaffri/", "email": "kabeer@otherdev.com", "bio": "يقود Kabeer الهندسة في Other Dev ويبحث في تعلم الآلة القابل للتفسير. يتولى المشاريع من التصميم المعماري وحتى النشر، للشركات الناشئة والمؤسسات الراسخة على حد سواء." },
-    { "name": "Ossaid Qadri", "role": "شريك مؤسس", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "يطوّر Ossaid برمجيات التجزئة والمؤسسات، وهو كبير مسؤولي الابتكار في PolicySimAI، وهي شركة منبثقة من UCL. دُمجت تعديلاته في Astro وPayload CMS." }
+    { "name": "Ossaid Qadri", "role": "شريك مؤسس", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "يطوّر Ossaid برمجيات التجزئة والمؤسسات، وهو كبير مسؤولي التقنية في PolicySimAI، وهي شركة منبثقة من UCL. دُمجت تعديلاته في Astro وPayload CMS." }
   ]
 }

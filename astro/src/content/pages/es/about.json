@@ -13,6 +13,6 @@
   "teamHeading": "Somos un equipo multidisciplinario de diseñadores, desarrolladores y estrategas curiosos.",
   "team": [
     { "name": "Kabeer Jaffri", "role": "Cofundador", "photo": { "src": "https://media.otherdev.com/site/team/kabeer.webp", "alt": "Kabeer Jaffri", "width": 900, "height": 1126 }, "linkedin": "https://www.linkedin.com/in/kabeerjaffri/", "email": "kabeer@otherdev.com", "bio": "Kabeer dirige la ingeniería en Other Dev e investiga machine learning interpretable. Lleva los proyectos desde la arquitectura hasta el despliegue, tanto para startups como para empresas consolidadas." },
-    { "name": "Ossaid Qadri", "role": "Cofundador", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "Ossaid desarrolla software para retail y empresas, y es Chief Innovation Officer en PolicySimAI, una spin-off de UCL. Sus correcciones se han integrado en Astro y en Payload CMS." }
+    { "name": "Ossaid Qadri", "role": "Cofundador", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "Ossaid desarrolla software para retail y empresas, y es Chief Technology Officer en PolicySimAI, una spin-off de UCL. Sus correcciones se han integrado en Astro y en Payload CMS." }
   ]
 }

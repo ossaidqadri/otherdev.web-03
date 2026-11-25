@@ -13,6 +13,6 @@
   "teamHeading": "ہم متجسس ڈیزائنرز، ڈیولپرز اور حکمتِ عملی سازوں کی کثیر شعبہ جاتی ٹیم ہیں۔",
   "team": [
     { "name": "Kabeer Jaffri", "role": "شریک بانی", "photo": { "src": "https://media.otherdev.com/site/team/kabeer.webp", "alt": "Kabeer Jaffri", "width": 900, "height": 1126 }, "linkedin": "https://www.linkedin.com/in/kabeerjaffri/", "email": "kabeer@otherdev.com", "bio": "کبیر Other Dev میں انجینئرنگ کی قیادت کرتے ہیں اور قابلِ تشریح مشین لرننگ پر تحقیق کرتے ہیں۔ وہ اسٹارٹ اپس اور قائم کاروباروں کے پروجیکٹس کو آرکیٹیکچر سے لے کر ڈیپلائمنٹ تک پہنچاتے ہیں۔" },
-    { "name": "Ossaid Qadri", "role": "شریک بانی", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "اسید ریٹیل اور انٹرپرائز سافٹ ویئر بناتے ہیں اور UCL سے نکلنے والی کمپنی PolicySimAI میں چیف انوویشن آفیسر ہیں۔ ان کی اصلاحات Astro اور Payload CMS میں شامل ہو چکی ہیں۔" }
+    { "name": "Ossaid Qadri", "role": "شریک بانی", "photo": { "src": "https://media.otherdev.com/site/team/ossaid.webp", "alt": "Ossaid Qadri", "width": 720, "height": 900 }, "linkedin": "https://www.linkedin.com/in/ossaidqadri/", "email": "ossaid@otherdev.com", "bio": "اسید ریٹیل اور انٹرپرائز سافٹ ویئر بناتے ہیں اور UCL سے نکلنے والی کمپنی PolicySimAI میں چیف ٹیکنالوجی آفیسر ہیں۔ ان کی اصلاحات Astro اور Payload CMS میں شامل ہو چکی ہیں۔" }
   ]
 }
