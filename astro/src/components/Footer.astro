@@ -48,6 +48,9 @@ const year = String(new Date().getFullYear());
         data-scrub-rise
       >
         {/* Keyframe every 8 frames: scrubbing seeks constantly, and with one keyframe each seek decoded from frame 0. */}
+        {/* Safari drops the alpha of VP9 WebM (black box, jagged edge); it plays HEVC with alpha, so that source goes first. */}
+        <source src="/video/footer-flower-mobile-scrub.mov" type='video/mp4; codecs="hvc1"' media="(max-width: 767px)" />
+        <source src="/video/footer-flower.mov" type='video/mp4; codecs="hvc1"' />
         <source src="https://media.otherdev.com/site/video/footer-flower-mobile-scrub.webm" type="video/webm" media="(max-width: 767px)" />
         <source src="https://media.otherdev.com/site/video/footer-flower.webm" type="video/webm" />
       </video>
