@@ -25,6 +25,8 @@ const projects = defineCollection({
     downloadUrl: z.url().optional(),
     excerpt: z.string().optional(),
     cover: image,
+    // Optional 4:5 image for the work grid card; without it the card crops the 16:9 cover.
+    card: image.optional(),
     gallery: z.array(image).default([]),
   }),
 });

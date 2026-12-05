@@ -11,6 +11,12 @@
     "width": 2400,
     "height": 1350
   },
+  "card": {
+    "src": "/projects/meshkeeper/meshkeeper-card.webp",
+    "alt": "meshkeeper diagram: an OpenWrt main router with hostapd and meshkeeper sends Wi-Fi names and keys over a hidden 5 GHz backhaul to a stock firmware satellite",
+    "width": 1280,
+    "height": 1600
+  },
   "gallery": [
     {
       "src": "/projects/meshkeeper/shots/01-m-mesh.webp",

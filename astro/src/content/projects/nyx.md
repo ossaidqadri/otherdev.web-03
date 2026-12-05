@@ -7,9 +7,15 @@
   "excerpt": "Nyx is an open source admin interface for OpenWrt routers that trades jargon for plain words and makes every change safe to try. We designed and built it to...",
   "cover": {
     "src": "/projects/nyx/nyx-cover.webp",
-    "alt": "Nyx project page, a line drawn router on a dusk sky next to the headline The OpenWrt admin page you can read",
+    "alt": "Nyx project page, a line drawn router with lit lights on a dusk sky next to the headline The OpenWrt admin page you can read",
     "width": 2400,
     "height": 1350
+  },
+  "card": {
+    "src": "/projects/nyx/nyx-card.webp",
+    "alt": "Nyx sign in, a line drawn router with lit lights under a night sky of connected stars above the password field",
+    "width": 1280,
+    "height": 1600
   },
   "gallery": [
     {
