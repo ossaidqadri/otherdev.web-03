@@ -3,7 +3,7 @@
   "title": "meshkeeper, EasyMesh for OpenWrt",
   "year": 2026,
   "tags": ["Technology"],
-  "link": "https://github.com/ossaidqadri/meshkeeper",
+  "github": "https://github.com/ossaidqadri/meshkeeper",
   "excerpt": "meshkeeper is a tiny EasyMesh controller that lets a stock firmware satellite, like a TP-Link Archer AX12, join an OpenWrt main router over Wi-Fi. We built it...",
   "cover": {
     "src": "/projects/meshkeeper/meshkeeper-cover.webp",

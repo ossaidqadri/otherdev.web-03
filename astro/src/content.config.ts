@@ -23,6 +23,7 @@ const projects = defineCollection({
     // Bare host or path as v2 stored it (e.g. "carwala.org"), or a full URL.
     link: z.string().optional(),
     downloadUrl: z.url().optional(),
+    github: z.url().optional(),
     excerpt: z.string().optional(),
     cover: image,
     // Optional 4:5 image for the work grid card; without it the card crops the 16:9 cover.

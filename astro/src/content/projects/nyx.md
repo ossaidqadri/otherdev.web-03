@@ -4,6 +4,7 @@
   "year": 2026,
   "tags": ["Design", "Technology"],
   "link": "https://nyx-openwrt.ossaid.workers.dev",
+  "github": "https://github.com/ossaidqadri/nyx-openwrt",
   "excerpt": "Nyx is an open source admin interface for OpenWrt routers that trades jargon for plain words and makes every change safe to try. We designed and built it to...",
   "cover": {
     "src": "/projects/nyx/nyx-cover.webp",

@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 const { entry, related } = Astro.props;
 const { ui, closing } = await getSite(Astro.currentLocale);
 const { work } = await getPage("home", Astro.currentLocale);
-const { title, year, tags, link, downloadUrl, excerpt, cover, gallery } = entry.data;
+const { title, year, tags, link, downloadUrl, github, excerpt, cover, gallery } = entry.data;
 const { Content } = await render(entry);
 const href = link && (link.startsWith("http") ? link : `https://${link}`);
 // First sentence leads the intro; the full write-up opens on "Read more", as on the reference.
@@ -77,13 +77,14 @@ const jsonLd = {
                     </div>
                   </>
                 )}
-                {(href || downloadUrl) && (
+                {(href || downloadUrl || github) && (
                   <>
                     <Separator />
                     <div class="flex w-full items-start gap-1">
                       <dt class="type-body-button-s flex-1 py-1.5 opacity-40">{ui.website}</dt>
                       <dd class="flex flex-1 flex-wrap gap-1.5">
                         {href && <Badge href={href} rel="noopener noreferrer" target="_blank" variant="tag" class="type-body-button-s">{link}</Badge>}
+                        {github && <Badge href={github} rel="noopener noreferrer" target="_blank" variant="tag" class="type-body-button-s">GitHub</Badge>}
                         {downloadUrl && <Badge href={downloadUrl} variant="tag" class="type-body-button-s">{ui.download}</Badge>}
                       </dd>
                     </div>
