@@ -6,26 +6,26 @@
   "link": "https://github.com/ossaidqadri/meshkeeper",
   "excerpt": "meshkeeper is a tiny EasyMesh controller that lets a stock firmware satellite, like a TP-Link Archer AX12, join an OpenWrt main router over Wi-Fi. We built it...",
   "cover": {
-    "src": "https://media.otherdev.com/site/projects/meshkeeper/meshkeeper-cover.webp",
+    "src": "/projects/meshkeeper/meshkeeper-cover.webp",
     "alt": "meshkeeper diagram: an OpenWrt main router sends its Wi-Fi names and passwords to a stock firmware satellite over a hidden 5 GHz backhaul",
     "width": 2400,
     "height": 1350
   },
   "gallery": [
     {
-      "src": "https://media.otherdev.com/site/projects/meshkeeper/shots/01-m-mesh.webp",
+      "src": "/projects/meshkeeper/shots/01-m-mesh.webp",
       "alt": "meshkeeper status in Nyx on mobile: running, satellite online, reconnect after power cut",
       "width": 1200,
       "height": 1500
     },
     {
-      "src": "https://media.otherdev.com/site/projects/meshkeeper/shots/02-m-network-map.webp",
+      "src": "/projects/meshkeeper/shots/02-m-network-map.webp",
       "alt": "Nyx network map on mobile listing devices on each band and on the satellite",
       "width": 1200,
       "height": 1500
     },
     {
-      "src": "https://media.otherdev.com/site/projects/meshkeeper/shots/03-d-mesh.webp",
+      "src": "/projects/meshkeeper/shots/03-d-mesh.webp",
       "alt": "Nyx mesh page on desktop showing which router each device is connected to and how well",
       "width": 2880,
       "height": 1620

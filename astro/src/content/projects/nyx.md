@@ -6,44 +6,44 @@
   "link": "https://nyx-openwrt.ossaid.workers.dev",
   "excerpt": "Nyx is an open source admin interface for OpenWrt routers that trades jargon for plain words and makes every change safe to try. We designed and built it to...",
   "cover": {
-    "src": "https://media.otherdev.com/site/projects/nyx/nyx-cover.webp",
+    "src": "/projects/nyx/nyx-cover.webp",
     "alt": "Nyx project page, a line drawn router on a dusk sky next to the headline The OpenWrt admin page you can read",
     "width": 2400,
     "height": 1350
   },
   "gallery": [
     {
-      "src": "https://media.otherdev.com/site/projects/nyx/shots/01-m-login.webp",
+      "src": "/projects/nyx/shots/01-m-login.webp",
       "alt": "Nyx sign in on mobile, a router drawing on a night sky above the password field",
       "width": 1200,
       "height": 1500
     },
     {
-      "src": "https://media.otherdev.com/site/projects/nyx/shots/02-m-overview.webp",
+      "src": "/projects/nyx/shots/02-m-overview.webp",
       "alt": "Nyx overview on mobile with a settings check and the internet connection",
       "width": 1200,
       "height": 1500
     },
     {
-      "src": "https://media.otherdev.com/site/projects/nyx/shots/03-d-network-map.webp",
+      "src": "/projects/nyx/shots/03-d-network-map.webp",
       "alt": "Nyx network map on desktop, from the internet through the router to each band and device",
       "width": 2880,
       "height": 1620
     },
     {
-      "src": "https://media.otherdev.com/site/projects/nyx/shots/04-m-quick-setup.webp",
+      "src": "/projects/nyx/shots/04-m-quick-setup.webp",
       "alt": "Nyx quick setup on mobile, choosing how the router reaches the internet",
       "width": 1200,
       "height": 1500
     },
     {
-      "src": "https://media.otherdev.com/site/projects/nyx/shots/05-m-wifi-qr.webp",
+      "src": "/projects/nyx/shots/05-m-wifi-qr.webp",
       "alt": "Nyx showing a QR code to join the Wi-Fi on mobile",
       "width": 1200,
       "height": 1500
     },
     {
-      "src": "https://media.otherdev.com/site/projects/nyx/shots/06-d-realtime-graphs.webp",
+      "src": "/projects/nyx/shots/06-d-realtime-graphs.webp",
       "alt": "Nyx realtime graphs on desktop, network traffic, CPU load and active connections",
       "width": 2880,
       "height": 1620

@@ -44,7 +44,7 @@ const jsonLd = {
   "@type": "CreativeWork",
   name: title,
   description: excerpt,
-  image: cover.src,
+  image: new URL(cover.src, Astro.site).href,
   dateCreated: String(year),
   ...(href ? { url: href } : {}),
 };

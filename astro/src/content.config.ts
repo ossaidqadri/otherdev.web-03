@@ -5,7 +5,9 @@ import { file, glob } from "astro/loaders";
 // Media lives on R2 and is referenced by absolute URL; width and height come from the
 // upload record so layouts can reserve space before the image loads.
 const image = z.object({
-  src: z.url(),
+  // R2 URL, or a site path to a file in public/ (served as is, no resizing).
+  // shortcut: public/ images skip Astro's resizing; move them to R2 under site/projects/<slug>/ when it's available.
+  src: z.union([z.url(), z.string().startsWith("/")]),
   alt: z.string(),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
