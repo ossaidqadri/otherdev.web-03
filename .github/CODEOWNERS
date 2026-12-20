@@ -1,0 +1,5 @@
+# Files that decide what passes, and the risky paths. Branch rules must require code-owner review for this to block a merge.
+/.github/                                @ossaidqadri
+/.claude/                                @ossaidqadri
+/scripts/check.sh                        @ossaidqadri
+/REVIEW.md                               @ossaidqadri
