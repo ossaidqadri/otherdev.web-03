@@ -100,6 +100,11 @@
     "lastUpdated": "آخر تحديث",
     "submit": "إرسال",
     "signUp": "اشتركني",
-    "emailPlaceholder": "البريد الإلكتروني"
+    "emailPlaceholder": "البريد الإلكتروني",
+    "quotes": "آراء العملاء",
+    "quotePrevious": "الرأي السابق",
+    "quoteNext": "الرأي التالي",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت"
   }
 }

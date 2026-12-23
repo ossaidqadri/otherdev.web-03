@@ -100,6 +100,11 @@
     "lastUpdated": "آخری تازہ کاری",
     "submit": "جمع کرائیں",
     "signUp": "مجھے شامل کریں",
-    "emailPlaceholder": "ای میل ایڈریس"
+    "emailPlaceholder": "ای میل ایڈریس",
+    "quotes": "کلائنٹس کی آراء",
+    "quotePrevious": "پچھلی رائے",
+    "quoteNext": "اگلی رائے",
+    "play": "چلائیں",
+    "pause": "روکیں"
   }
 }

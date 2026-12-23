@@ -13,7 +13,7 @@ Astro 7 + Svelte 5, fully static (no server, no adapter), deployed to Cloudflare
 - Imports use the `@/` alias for `src/` (`tsconfig` paths, resolved by Vite), never `../`. `import.meta.glob` keys then start `/src/`.
 - Fonts: use `fontProviders.local()`. In Astro 7.4 `npm()` hands `file://` URLs to `fetch()` and stops the dev server.
 - Controls and rules come from shadcn-svelte (`src/lib/components/ui`), restyled through the tokens in `src/styles/`. The one exception is the mobile menu, a native popover. Leave unused vendored folders and their packages alone. When a page starts using a folder, add it to the `@source` lines in `global.css` and to `cn.options.mjs`.
-- UI SDK (`@ui-sdk/svelte`, beta, unstyled) is only for a real gap the kit has for visitors; nothing uses it today. Before using it, follow the `ui-sdk` skill and read `node_modules/@ui-sdk/svelte/docs/llms.txt`, and style it with the site tokens, not its `web.css`.
+- UI SDK (`@ui-sdk/svelte`, beta, unstyled) is only for a real gap the kit has for visitors: today the client quotes (`Testimonials.svelte`), which need a pause button and rules for when to stop that the kit's carousel lacks. Before using it, follow the `ui-sdk` skill and read `node_modules/@ui-sdk/svelte/docs/llms.txt`, and style it with the site tokens, not its `web.css`.
 
 ## Rules
 
@@ -44,4 +44,4 @@ After a deliberate kit update, `bun run test -u` and commit `src/vendored.sha256
 
 ## Deploy
 
-`bun run deploy` (`bun run build && wrangler deploy`; `build` is `check` then `astro build`). Response headers are in `public/_headers`: `/_astro/` is cached for a year. If Cloudflare builds from the repo, it needs the build variable `BUN_VERSION=1.4.5`: its default Bun can't read this lockfile. `wrangler.jsonc` has no `main`: `dist/` is the whole site. Add `@astrojs/cloudflare` v13+ only when a `prerender = false` route (the chat) arrives.
+`bun run deploy` (`bun run build && wrangler deploy`; `build` is `check` then `astro build`). Response headers are in `public/_headers`: `/_astro/` is cached for a year. `wrangler.jsonc` has no `main`: `dist/` is the whole site. Add `@astrojs/cloudflare` v13+ only when a `prerender = false` route (the chat) arrives.

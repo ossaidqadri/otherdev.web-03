@@ -152,6 +152,11 @@
     "lastUpdated": "Last updated",
     "submit": "Submit",
     "signUp": "Sign me up",
-    "emailPlaceholder": "Email Address"
+    "emailPlaceholder": "Email Address",
+    "quotes": "Client quotes",
+    "quotePrevious": "Previous quote",
+    "quoteNext": "Next quote",
+    "play": "Play",
+    "pause": "Pause"
   }
 }

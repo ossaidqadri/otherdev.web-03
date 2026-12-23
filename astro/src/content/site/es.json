@@ -100,6 +100,11 @@
     "lastUpdated": "Última actualización",
     "submit": "Enviar",
     "signUp": "Suscribirme",
-    "emailPlaceholder": "Correo electrónico"
+    "emailPlaceholder": "Correo electrónico",
+    "quotes": "Opiniones de clientes",
+    "quotePrevious": "Opinión anterior",
+    "quoteNext": "Opinión siguiente",
+    "play": "Reproducir",
+    "pause": "Pausar"
   }
 }
