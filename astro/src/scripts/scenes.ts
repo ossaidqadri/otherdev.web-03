@@ -2,6 +2,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { initApproach } from "@/scripts/approach";
 import { gsap, ScrollTrigger } from "@/scripts/gsap";
+import { navUpdater } from "@/scripts/nav";
 
 // Smooth scroll plus the scroll-driven bits of the pages: nav theme, pill scroll-spy, scene progress,
 // hero text reveal, the approach scene and the scrubbed scene videos. One Lenis for the tab's life, driven by
@@ -85,19 +86,12 @@ function initPage() {
   page.add("(prefers-reduced-motion: no-preference)", (ctx) => {
     const cleanups: (() => void)[] = [];
     const root = document.documentElement;
-    const sections = [...document.querySelectorAll<HTMLElement>("[data-navbar-theme]")];
-    const spy = [...document.querySelectorAll<HTMLAnchorElement>("[data-pill] a")];
+    const updateNav = navUpdater();
     const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
     const hero = document.querySelector<HTMLElement>("[data-scene=hero]");
     const words = [...document.querySelectorAll<HTMLElement>("[data-reveal-words] [data-word]")];
     // Tall scenes' pinned range (top top to bottom bottom), kept so the nav can read a scene's progress without measuring.
     const ranges = new Map<HTMLElement, ScrollTrigger>();
-
-    const themeAt = (y: number) =>
-      sections.find((s) => {
-        const r = s.getBoundingClientRect();
-        return r.top <= y && r.bottom > y;
-      })?.dataset.navbarTheme;
 
     // Scenes whose sky changes tone flip the header colour part-way: data-flip="<from>:<to>:<at>", while the scene covers the header.
     const flipTheme = (y: number): string | undefined => {
@@ -118,20 +112,9 @@ function initPage() {
       if (y <= 40 || y < lastY - 1) delete root.dataset.navHidden;
       else if (y > lastY + 1) root.dataset.navHidden = "";
       lastY = y;
-      // Header follows the section under it; the pill follows the one under the bottom edge.
-      root.dataset.navTheme = flipTheme(y) ?? themeAt(40) ?? "light";
-      root.dataset.pillTheme = themeAt(innerHeight - 40) ?? "dark";
+      updateNav(flipTheme(y));
       // Pages without the home hero show their pill after ~300px of scroll (measured on the reference's case pages).
       if (!hero) root.toggleAttribute("data-pill-hidden", y < 300);
-
-      // The last section whose top has passed 42% down the screen stays current (reference switches
-      // between 372 and 380px at 900 tall), so News stays lit over the scene after it.
-      const mid = innerHeight * 0.42;
-      const current = spy.findLast((a) => (document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top ?? Infinity) <= mid);
-      for (const a of spy) {
-        if (a === current) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      }
     };
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: onScroll, onRefresh: onScroll });
 
