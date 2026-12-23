@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { defaultLocale, localeCodes } from "../src/i18n/locales";
+import { defaultLocale, localeCodes } from "@/i18n/locales";
 
 const content = fileURLToPath(new URL("../src/content", import.meta.url));
 

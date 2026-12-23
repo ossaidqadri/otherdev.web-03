@@ -1,7 +1,7 @@
 import * as Sentry from "@sentry/astro";
 
-// The DSN is public by design (it only lets events in). Errors, page-load traces and browser reports (CSP,
-// deprecations). Replay stays out: it is the heaviest part of the SDK and records what visitors do.
+// The DSN is public by design (it only lets events in). Errors, page-load traces and browser reports (crashes,
+// deprecations, interventions). Replay stays out: it is the heaviest part of the SDK and records what visitors do.
 Sentry.init({
   dsn: "https://5896515e22d4e9457321d3689e4482d3@o4512392480161792.ingest.de.sentry.io/4512392493334609",
   environment: import.meta.env.MODE,

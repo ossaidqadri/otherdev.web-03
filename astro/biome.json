@@ -1,13 +1,44 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true, "defaultBranch": "main" },
 	"files": {
-		"includes": ["src/**", "scripts/**", "*.mjs", "*.ts", "!**/*.astro", "!**/*.svelte", "!src/lib/components/ui", "!src/lib/utils.ts", "!src/styles/tokens.css", "!src/styles/theme.css", "!src/content"]
+		"includes": ["src/**", "scripts/**", "*.mjs", "*.ts", "!src/lib/components/ui", "!src/lib/utils.ts", "!src/styles/tokens.css", "!src/content"]
 	},
 	"formatter": { "enabled": false },
 	"assist": { "enabled": false },
+	"html": { "experimentalFullSupportEnabled": true },
 	"css": { "parser": { "tailwindDirectives": true } },
-	"linter": { "enabled": true, "rules": { "preset": "recommended" } }
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"correctness": {
+				"noRestrictedElements": {
+					"level": "error",
+					"options": {
+						"elements": {
+							"button": "Use Button from @/lib/components/ui/button.",
+							"input": "Use Input or Checkbox from @/lib/components/ui. A hidden input has no kit version: biome-ignore it with a reason.",
+							"select": "Use Select or NativeSelect from @/lib/components/ui.",
+							"textarea": "Use Textarea from @/lib/components/ui.",
+							"dialog": "Use Dialog or Sheet from @/lib/components/ui.",
+							"details": "Use Collapsible or Accordion from @/lib/components/ui.",
+							"hr": "Use Separator from @/lib/components/ui/separator."
+						}
+					}
+				}
+			},
+			"style": {
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"paths": { "@ui-sdk/svelte": "Import the component's own entry, such as @ui-sdk/svelte/slider." },
+						"patterns": [{ "group": ["..", "../**", "./../**"], "message": "Import with @/, not a parent path." }]
+					}
+				}
+			}
+		}
+	}
 }
 
 

@@ -1,0 +1,15 @@
+# Cloudflare static assets. Files under /_astro/ carry a content hash in their name, so they never change.
+# Remote images are named after their source URL, not their bytes: upload changed media under a new name.
+# A rule matches the path, not the status, so a 404 under /_astro/ is kept a year too. Accepted: deploys are atomic,
+# and a hashed address that has gone is not asked for again.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8

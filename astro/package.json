@@ -7,13 +7,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "bun run check && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "biome lint",
     "check:i18n": "bun scripts/check-i18n.ts",
-    "typecheck": "astro check && svelte-check --incremental --tsconfig ./tsconfig.json --threshold error",
-    "deploy": "astro build && wrangler deploy"
+    "typecheck": "bun scripts/cn-tables.ts && astro check && svelte-check --incremental --tsconfig ./tsconfig.json --threshold error",
+    "test": "vitest run",
+    "check": "bun run lint && bun run check:i18n && bun run typecheck && bun run test",
+    "check:browser": "bun scripts/browser-check.ts",
+    "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.9",
