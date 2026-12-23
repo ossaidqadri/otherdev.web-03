@@ -5,21 +5,21 @@ import { Input } from "@/lib/components/ui/input";
 import { getPage, getSite } from "@/lib/site";
 
 // Full-width signup card shared by the home news section and /blog.
-const { class: className = "" } = Astro.props;
+const { class: className = "", as: Heading = "h3" } = Astro.props as { class?: string; as?: "h2" | "h3" };
 const newsletter = await getPage("newsletter", Astro.currentLocale);
 const { ui } = await getSite(Astro.currentLocale);
 ---
 
-<Card variant="tile" class={`newsletter flex-row bg-[var(--semantic-transparent-weak)] ${className}`}>
+<Card variant="tile" class={`newsletter flex-row bg-surface ${className}`}>
   <div class="relative z-10 flex flex-1 flex-col gap-12 p-[var(--card-padding)]">
     <div class="flex max-w-[640px] flex-col gap-1">
-      <h3 class="type-heading-m">{newsletter.heading}</h3>
+      <Heading class="type-heading-m">{newsletter.heading}</Heading>
       <p class="type-heading-m opacity-40">{newsletter.body}</p>
     </div>
     {/* Disabled until a signup backend is chosen. */}
     <form class="flex max-w-[512px] flex-col gap-2">
       <fieldset disabled class="flex flex-col gap-2 sm:flex-row">
-        <Input variant="soft" type="email" placeholder={ui.emailPlaceholder} aria-label={newsletter.fields.email} class="type-body-button-m h-auto flex-1 rounded-[var(--radius-sm)] bg-[var(--semantic-transparent-weak)] p-4 placeholder:opacity-40 sm:min-w-[256px]" />
+        <Input variant="soft" type="email" name="email" autocomplete="email" spellcheck="false" placeholder={ui.emailPlaceholder} aria-label={newsletter.fields.email} class="type-body-button-m h-auto flex-1 rounded-sm bg-surface p-4 placeholder:opacity-40 sm:min-w-[256px]" />
         <Button type="submit" variant="glass" size="pill" class="type-body-button-m gap-1 [--pill-bg:var(--semantic-transparent-weak)] [--pill-fg:var(--semantic-text-primary)] disabled:opacity-50">
           {ui.signUp}
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 rtl:-scale-x-100" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>

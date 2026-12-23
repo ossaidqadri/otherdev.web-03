@@ -1,0 +1,15 @@
+---
+import Words from "@/components/Words.astro";
+
+// Headline and sub fading up word by word on load, one 75ms stagger through both, as on the reference.
+// The page owns the <section>, so its scoped background still applies.
+const { heading, sub } = Astro.props as { heading: string; sub: string };
+const STEP = 75;
+---
+
+<div class="site-container py-[var(--section-padding-lg)]">
+  <div class="flex max-w-[64rem] flex-col gap-y-[10px]" data-in>
+    <Words as="h1" text={heading} step={STEP} class="gap-x-[0.45em] gap-y-[0.1em]" word="type-mega-button" />
+    <Words text={sub} step={STEP} start={heading.split(/\s+/).length} class="gap-x-[0.45em] gap-y-[0.1em] opacity-40" word="type-mega-button" />
+  </div>
+</div>

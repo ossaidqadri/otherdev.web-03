@@ -5,7 +5,7 @@ import { getPage } from "@/lib/site";
 const { clients: copy } = await getPage("home", Astro.currentLocale);
 ---
 
-<section id="clients" class="clients" data-navbar-theme="dark" data-section>
+<section id="clients" class="clients" data-navbar-theme="dark">
   <div class="site-container" style="padding-block: var(--section-padding-sm)">
     <h2 class="type-heading-l max-w-[64rem]">{copy.heading}</h2>
     <div class="mt-[calc(4rem*var(--scale))]"><ClientGrid /></div>
@@ -15,6 +15,6 @@ const { clients: copy } = await getPage("home", Astro.currentLocale);
 <style>
   /* Continues the hero's cream and fades to white, as the reference does. */
   .clients {
-    background: linear-gradient(to bottom, rgb(247 243 240) 0%, transparent 40%);
+    background: linear-gradient(to bottom, var(--global-autumn-100) 0%, transparent 40%);
   }
 </style>

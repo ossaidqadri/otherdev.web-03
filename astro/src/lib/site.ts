@@ -1,4 +1,4 @@
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import { defaultLocale, toLocale } from "@/i18n/locales";
 import { localize } from "@/i18n/url";
@@ -39,3 +39,9 @@ export async function getPage<K extends Page["page"]>(id: K, locale?: string): P
   if (!entry || entry.data.page !== id) throw new Error(`src/content/pages/${defaultLocale}/${id}.json is missing or has a different "page" value`);
   return localizeLinks(entry.data, code) as PageData<K>;
 }
+
+/** First sentence of an excerpt. The stored excerpts are cut mid-sentence with "...". */
+export const firstSentence = (text = "") => text.replace(/\.\.\.$/, "").split(/(?<=\.)\s/)[0] ?? "";
+
+/** Blog posts, newest first. */
+export const getPosts = async () => (await getCollection("blog")).sort((a, b) => +b.data.publishedAt - +a.data.publishedAt);

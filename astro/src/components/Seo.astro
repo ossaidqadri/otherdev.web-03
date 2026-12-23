@@ -1,8 +1,8 @@
 ---
-import { getCollection } from "astro:content";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
 import { SEO } from "astro-seo";
-import { defaultLocale, isLocale, locales, toLocale } from "@/i18n/locales";
+import { defaultLocale, locales, toLocale } from "@/i18n/locales";
+import { liveLocales } from "@/i18n/paths";
 import { stripLocale } from "@/i18n/url";
 
 interface Props {
@@ -25,7 +25,7 @@ const SITE_NAME = "Other Dev";
 const { title, description, image, imageAlt = title, type = "website", published, noindex, jsonLd, translated } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const canonical = noindex ? null : new URL(Astro.url.pathname, Astro.site);
-const alternates = translated && !noindex ? (await getCollection("site")).map((e) => e.id).filter(isLocale) : [];
+const alternates = translated && !noindex ? await liveLocales() : [];
 const path = stripLocale(Astro.url.pathname, locale);
 const imageUrl = new URL(image ?? "/og-default.jpg", Astro.site).href;
 // Type and size are only known for the bundled default; a page's own cover is left to the crawler.
@@ -50,4 +50,4 @@ const imageMeta = image ? { alt: imageAlt } : { type: "image/jpeg", width: 1200,
 {alternates.length > 1 && alternates.map((code) => <link rel="alternate" hreflang={locales[code].lang} href={getAbsoluteLocaleUrl(code, path)} />)}
 {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />}
 <link rel="sitemap" href="/sitemap-index.xml" />
-{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>}
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}></script>}

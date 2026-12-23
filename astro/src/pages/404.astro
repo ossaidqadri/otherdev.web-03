@@ -8,6 +8,6 @@ const page = await getPage("notFound", Astro.currentLocale);
 <Layout page="notFound" description={page.heading} noindex>
   <main id="main" class="site-container section pt-40" data-navbar-theme="dark">
     <h1 class="type-display-s">{page.heading}</h1>
-    <a href={page.link.href} class="type-heading-m text-ink-3 mt-8 inline-block">{page.link.label} →</a>
+    <a href={page.link.href} class="type-heading-m text-muted-foreground mt-8 inline-block">{page.link.label} →</a>
   </main>
 </Layout>

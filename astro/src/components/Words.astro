@@ -21,5 +21,5 @@ const words = text.split(/\s+/).filter(Boolean);
 ---
 
 <Tag class:list={["words flex flex-wrap items-center", className]} {...rest}>
-  {words.map((w, i) => <span class={word} style={`--d: ${(start + i) * step}ms`} data-word>{w}</span>)}
+  {words.map((w, i) => <><span class={word} style={`--d: ${(start + i) * step}ms`} data-word>{w}</span>{" "}</>)}
 </Tag>

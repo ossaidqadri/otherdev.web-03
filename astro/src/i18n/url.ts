@@ -7,7 +7,9 @@ const untranslatedRoutes = /^\/(work|blog)\/./;
 
 /** Prefixes a site-relative path with the locale; external links, anchors and English-only entries pass through. */
 export function localize(href: string, locale: Locale): string {
-  if (!href.startsWith("/") || href.startsWith("//") || untranslatedRoutes.test(href)) return href;
+  if (!href.startsWith("/") || href.startsWith("//")) return href;
+  // The default locale has no prefix, so this only adds the trailing slash the host would redirect to.
+  if (untranslatedRoutes.test(href)) return getRelativeLocaleUrl(defaultLocale, href);
   return getRelativeLocaleUrl(locale, href);
 }
 

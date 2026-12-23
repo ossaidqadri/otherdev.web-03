@@ -2,9 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
 @import "./tokens.css";
-@import "./theme.css";
-/* Only the code the site ships is scanned for classes. The shadcn kit has 63 components and the site uses 8 (field
-   pulls in label and separator); scanning all of them put utilities for the other 55 into every page's stylesheet.
+/* Only the code the site ships is scanned for classes. The shadcn kit has 63 components and the site uses 9;
+   scanning all of them put utilities for the other 54 into every page's stylesheet.
    Add a folder here when a page starts using another component. */
 @source "../pages";
 @source "../components";
@@ -15,7 +14,7 @@
 @source "../lib/components/ui/button";
 @source "../lib/components/ui/card";
 @source "../lib/components/ui/checkbox";
-@source "../lib/components/ui/field";
+@source "../lib/components/ui/collapsible";
 @source "../lib/components/ui/input";
 @source "../lib/components/ui/label";
 @source "../lib/components/ui/separator";
@@ -68,6 +67,14 @@
 	--color-card: var(--card);
 	--color-foreground: var(--foreground);
 	--color-background: var(--background);
+	/* The site's own roles, the ones shadcn has no name for. */
+	--color-surface: var(--semantic-transparent-weak);
+	--color-foreground-soft: var(--semantic-text-secondary);
+	--color-inverse: var(--semantic-neutral-core);
+	--color-inverse-strong: var(--semantic-neutral-strong);
+	/* Looks like a mistake and is one: it makes `text-base` a white text colour, not a size. Kept because
+	   removing it makes the newsletter interest labels appear, which is the owner's call. */
+	--color-base: var(--global-base);
 	--radius-sm: calc(var(--radius) * 0.5);
 	--radius-md: calc(var(--radius) * 0.75);
 	--radius-lg: var(--radius);
@@ -80,12 +87,27 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
+	/* In the base layer so an offset utility can still override it. */
+	:focus-visible {
+		outline-offset: 2px;
+	}
 	html {
 		@apply font-sans antialiased;
 	}
 	body {
 		@apply bg-background text-foreground text-pretty;
 	}
+}
+
+/* One visible keyboard ring everywhere, unlayered so it beats the kit's outline reset. Box-shadow rings vanish in
+   forced-colors mode. Text fields are left out: a mouse click matches :focus-visible on them too. */
+:focus-visible:not(input, textarea, select) {
+	outline: 2px solid currentColor;
+}
+
+/* The stand-in for a post's cover art. */
+@utility post-cover {
+	background-image: linear-gradient(160deg, var(--global-winter-300-dark), var(--global-autumn-50-dark));
 }
 
 /* Page frame: content sits in a centred column with the responsive side padding. */

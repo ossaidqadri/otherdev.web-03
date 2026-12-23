@@ -15,7 +15,7 @@ const words = hero.statement.split(" ");
       <Words as="h1" text={hero.headline} data-in class="layer layer-headline content-start gap-x-[calc(0.625rem*var(--scale,1))] gap-y-[calc(0.25rem*var(--scale,1))] max-w-[64rem] text-white" word="type-hero" />
       {/* Same word gaps; these words fill in with scroll progress instead of the entrance. */}
       <p class="layer layer-statement flex max-w-[64rem] flex-wrap content-start items-center gap-x-[calc(0.625rem*var(--scale,1))] gap-y-[calc(0.25rem*var(--scale,1))]" data-reveal-words>
-        {words.map((w) => <span class="word type-hero" data-word>{w}</span>)}
+        {words.map((w) => <><span class="word type-hero" data-word>{w}</span>{" "}</>)}
       </p>
     </div>
     <div class="pill-colors site-container w-full">
@@ -30,13 +30,13 @@ const words = hero.statement.split(" ");
     --p: 0;
     background: linear-gradient(
       to bottom,
-      rgb(40 14 1) 0%,
-      rgb(24 38 68) 12%,
-      rgb(90 118 159) 32%,
-      rgb(135 161 196) 52%,
-      rgb(193 211 230) 68%,
-      rgb(254 249 225) 84%,
-      rgb(247 243 240) 100%
+      var(--global-summer-900) 0%,
+      var(--global-winter-800) 12%,
+      var(--global-winter-500) 32%,
+      var(--global-winter-400) 52%,
+      var(--global-winter-300) 68%,
+      var(--global-summer-100) 84%,
+      var(--global-autumn-100) 100%
     );
   }
   .layer {
@@ -77,6 +77,6 @@ const words = hero.statement.split(" ");
     --pill-bg: color-mix(in oklab, rgb(255 255 255 / 0.16) calc((1 - var(--to-dark)) * 100%), rgb(0 0 0 / 0.06));
     --pill-fg: color-mix(in oklab, #fff calc((1 - var(--to-dark)) * 100%), var(--global-neutral-900));
     /* Hover as on the reference: brighter white on the dark sky, the dark fill once it is pale. */
-    --pill-bg-hover: color-mix(in oklab, #ffffff52 calc((1 - var(--to-dark)) * 100%), var(--semantic-neutral-core));
+    --pill-bg-hover: color-mix(in oklab, var(--primitive-alpha-white-600) calc((1 - var(--to-dark)) * 100%), var(--semantic-neutral-core));
   }
 </style>

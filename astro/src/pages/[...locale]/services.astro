@@ -2,7 +2,8 @@
 export { getStaticPaths } from "@/i18n/paths";
 import ClientGrid from "@/components/ClientGrid.astro";
 import CtaScene from "@/components/CtaScene.astro";
-import Words from "@/components/Words.astro";
+import RowDot from "@/components/RowDot.svelte";
+import PageHero from "@/components/PageHero.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getPage, getServices, getSite } from "@/lib/site";
 import { Separator } from "@/lib/components/ui/separator";
@@ -11,19 +12,13 @@ const page = await getPage("services", Astro.currentLocale);
 const { seo } = await getSite(Astro.currentLocale);
 const { clients } = await getPage("home", Astro.currentLocale);
 const groups = await getServices(Astro.currentLocale);
-const STEP = 75;
 ---
 
 <Layout page="services" description={seo.services!}>
   <main id="main">
     {/* Headline and sub fade up word by word on load, one 75ms stagger through both, as on the reference. */}
     <section class="services-hero pt-[var(--container-navpadding)]" data-navbar-theme="dark">
-      <div class="site-container py-[var(--section-padding-lg)]">
-        <div class="flex max-w-[64rem] flex-col gap-y-[10px]" data-in>
-          <Words as="h1" text={page.hero.heading} step={STEP} class="gap-x-[0.45em] gap-y-[0.1em]" word="type-mega-button" />
-          <Words text={page.hero.sub} step={STEP} start={page.hero.heading.split(/\s+/).length} class="gap-x-[0.45em] gap-y-[0.1em] opacity-40" word="type-mega-button" />
-        </div>
-      </div>
+      <PageHero heading={page.hero.heading} sub={page.hero.sub} />
     </section>
 
     <section data-navbar-theme="dark">
@@ -40,9 +35,7 @@ const STEP = 75;
                   <Separator />
                   {/* A dot grows in on the left on hover, as on the reference's service rows. */}
                   <div class="group flex cursor-default items-center py-8">
-                    <div class="w-0 shrink-0 transition-all duration-200 group-hover:w-6">
-                      <span class="block size-4 origin-center scale-0 rounded-full bg-[var(--semantic-text-primary)] opacity-0 transition duration-200 ease-out group-hover:scale-100 group-hover:opacity-100"></span>
-                    </div>
+                    <RowDot />
                     <p class="type-heading-s">{i}</p>
                   </div>
                 </li>

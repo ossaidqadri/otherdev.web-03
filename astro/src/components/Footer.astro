@@ -13,7 +13,7 @@ const year = String(new Date().getFullYear());
 
 {/* One sky runs the whole footer: dark brown through burnt orange to amber. */}
 <footer class="footer text-white">
-  <section class="min-h-[513px]" data-navbar-theme="light" data-section>
+  <section class="min-h-[513px]" data-navbar-theme="light">
     <div class="site-container section" style="padding-block: var(--section-padding-md)">
       <a href={f.cta.href} class="group type-heading-l inline-flex items-center gap-1">
         {f.cta.label}
@@ -22,7 +22,7 @@ const year = String(new Date().getFullYear());
       <ul class="mt-[calc(4rem*var(--scale))] grid grid-cols-2 md:grid-cols-4">
         {f.offices.map((o) => (
           <li>
-            <h3 class="type-heading-m">{o.city}</h3>
+            <h2 class="type-heading-m">{o.city}</h2>
             <time class="type-heading-m block min-h-[1lh] text-white/50" data-clock={o.timezone}></time>
             {/* Click copies, as on the reference; a copy icon fades in to the left on hover. */}
             <div class="type-body-button-m mt-8 flex flex-col items-start gap-1">
@@ -74,7 +74,8 @@ const year = String(new Date().getFullYear());
       </ul>
     </div>
   </section>
-  <p role="status" data-toast data-copied={ui.copied} data-copy-failed={ui.copyFailed} class="type-body-regular-xs pointer-events-none fixed bottom-6 left-1/2 z-[60] w-[356px] max-w-[calc(100vw-2rem)] -translate-x-1/2 translate-y-2 rounded-[16px] bg-[var(--global-neutral-50)] p-4 text-[13px] font-medium text-[var(--global-neutral-900)] opacity-0 shadow-[0_4px_12px_rgb(0_0_0/0.1)] transition-[opacity,translate] duration-300"></p>
+  {/* guard-ignore physical-side: centring, the same in both directions. */}
+  <p role="status" data-toast data-copied={ui.copied} data-copy-failed={ui.copyFailed} class="type-body-regular-xs pointer-events-none fixed bottom-6 left-1/2 z-[60] w-[356px] max-w-[calc(100vw-2rem)] -translate-x-1/2 translate-y-2 rounded-[16px] bg-card p-4 text-[13px] font-medium text-foreground opacity-0 shadow-[0_4px_12px_rgb(0_0_0/0.1)] transition-[opacity,translate] duration-300"></p>
 </footer>
 
 <style>

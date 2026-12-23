@@ -20,7 +20,7 @@ const {
   heading,
   body,
   button,
-  sky = "linear-gradient(180deg, var(--semantic-bg-page) 0%, rgb(237 232 227) 17.9459%, rgb(135 161 196) 45.2668%, rgb(24 38 68) 88.0191%, rgb(30 19 16) 100%)",
+  sky = "linear-gradient(180deg, var(--semantic-bg-page) 0%, var(--global-autumn-200) 17.9459%, var(--global-winter-400) 45.2668%, var(--global-winter-800) 88.0191%, var(--global-autumn-900) 100%)",
   dark = false,
   id,
 } = Astro.props;
@@ -63,7 +63,7 @@ const headingWords = heading.split(/\s+/).length;
   .cta-scene[data-on] {
     --pill-bg: rgb(255 255 255 / 0.16);
     --pill-fg: #fff;
-    --pill-bg-hover: #ffffff52;
+    --pill-bg-hover: var(--primitive-alpha-white-600);
   }
   .cta-scene[data-on] .heading,
   .cta-scene[data-on] .body {
@@ -73,7 +73,7 @@ const headingWords = heading.split(/\s+/).length;
     .cta-scene {
       --pill-fg: #fff;
       --pill-bg: rgb(255 255 255 / 0.16);
-      --pill-bg-hover: #ffffff52;
+      --pill-bg-hover: var(--primitive-alpha-white-600);
       background: var(--global-autumn-900) !important;
     }
     .heading,

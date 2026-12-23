@@ -1,6 +1,6 @@
 ---
 export { getStaticPaths } from "@/i18n/paths";
-import Words from "@/components/Words.astro";
+import PageHero from "@/components/PageHero.astro";
 import Layout from "@/layouts/Layout.astro";
 import { Button } from "@/lib/components/ui/button";
 import { Checkbox } from "@/lib/components/ui/checkbox";
@@ -11,9 +11,8 @@ import { Separator } from "@/lib/components/ui/separator";
 
 const n = await getPage("newsletter", Astro.currentLocale);
 const { ui } = await getSite(Astro.currentLocale);
-const STEP = 75;
 // The reference's fields: 16px type, soft fill that darkens on hover, example text at 40%.
-const field = "type-body-button-m h-auto w-full rounded-[var(--radius-sm)] bg-[var(--semantic-transparent-weak)] p-4 placeholder:opacity-40 hover:bg-[var(--semantic-transparent-core)] duration-200";
+const field = "type-body-button-m h-auto w-full rounded-sm bg-surface p-4 placeholder:opacity-40 hover:bg-input duration-200";
 const label = "type-body-button-m flex items-start justify-between gap-0 select-auto";
 ---
 
@@ -21,12 +20,7 @@ const label = "type-body-button-m flex items-start justify-between gap-0 select-
   <main id="main">
     {/* Headline and sub fade up word by word on load, as on the services hero. */}
     <section class="pt-[var(--container-navpadding)]" data-navbar-theme="dark">
-      <div class="site-container py-[var(--section-padding-lg)]">
-        <div class="flex max-w-[64rem] flex-col gap-y-[10px]" data-in>
-          <Words as="h1" text={n.heading} step={STEP} class="gap-x-[0.45em] gap-y-[0.1em]" word="type-mega-button" />
-          <Words text={n.body} step={STEP} start={n.heading.split(/\s+/).length} class="gap-x-[0.45em] gap-y-[0.1em] opacity-40" word="type-mega-button" />
-        </div>
-      </div>
+      <PageHero heading={n.heading} sub={n.body} />
     </section>
 
     <section data-navbar-theme="dark">
@@ -47,13 +41,13 @@ const label = "type-body-button-m flex items-start justify-between gap-0 select-
             </div>
             <div class="flex flex-col gap-2">
               <Label for="email" class={label}>{n.fields.email}</Label>
-              <Input variant="soft" id="email" type="email" name="email" class={field} placeholder={n.examples.email} autocomplete="email" />
+              <Input variant="soft" id="email" type="email" name="email" class={field} placeholder={n.examples.email} autocomplete="email" spellcheck="false" />
             </div>
             <fieldset class="flex w-full flex-col gap-2">
               <legend class="type-body-button-m mb-2">{n.interestsLabel}</legend>
               {n.interests.map((i, k) => (
                 <Label for={`interest-${k}`} class="flex w-full cursor-pointer items-start gap-3 text-base leading-6 font-normal select-auto">
-                  <Checkbox id={`interest-${k}`} name="interests" value={i} class="size-6 rounded-[var(--radius-sm)] border-0 bg-[var(--semantic-transparent-core)] data-checked:bg-[var(--global-contrast)]" />
+                  <Checkbox id={`interest-${k}`} name="interests" value={i} class="size-6 rounded-sm border-0 bg-input data-checked:bg-black" />
                   <span class="type-body-regular-m min-h-6 flex-1 py-px">{i}</span>
                 </Label>
               ))}

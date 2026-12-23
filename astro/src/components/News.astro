@@ -1,11 +1,10 @@
 ---
-import { getCollection } from "astro:content";
 import { langOf } from "@/i18n/locales";
-import { getPage } from "@/lib/site";
+import { getPage, getPosts } from "@/lib/site";
 import NewsletterCard from "@/components/NewsletterCard.astro";
 import PostCard from "@/components/PostCard.astro";
 import TeamCard from "@/components/TeamCard.astro";
-import { Button } from "@/lib/components/ui/button";
+import SectionHeading from "@/components/SectionHeading.astro";
 import { Separator } from "@/lib/components/ui/separator";
 
 const { news } = await getPage("home", Astro.currentLocale);
@@ -13,23 +12,14 @@ const about = await getPage("about", Astro.currentLocale);
 const date = new Intl.DateTimeFormat(langOf(Astro.currentLocale), { dateStyle: "medium" });
 
 // The newest blog posts, three at most.
-const cards = (await getCollection("blog"))
-  .sort((a, b) => +b.data.publishedAt - +a.data.publishedAt)
+const cards = (await getPosts())
   .slice(0, 3)
-  .map((p) => ({ href: `/blog/${p.id}`, title: p.data.title, excerpt: p.data.excerpt, label: date.format(p.data.publishedAt) }));
+  .map((p) => ({ href: `/blog/${p.id}/`, title: p.data.title, excerpt: p.data.excerpt, label: date.format(p.data.publishedAt) }));
 ---
 
-<section id="news" class="section" data-navbar-theme="dark" data-section>
+<section id="news" class="section" data-navbar-theme="dark">
   <div class="site-container">
-    <div class="flex w-full flex-col items-start gap-2 md:flex-row md:items-end md:gap-8">
-      <div class="flex-1"><h2 class="type-heading-l max-w-[64rem]">{news.heading}</h2></div>
-      <Button href={news.all.href} variant="nav" size="nav" class="type-heading-l -ms-2.5 shrink-0 rounded-lg md:ms-0">
-        <span class="inline-flex items-center gap-1 opacity-60">
-          <span>{news.all.label}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-8 translate-y-[0.03em] rtl:-scale-x-100" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-        </span>
-      </Button>
-    </div>
+    <SectionHeading heading={news.heading} href={news.all.href} label={news.all.label} class="opacity-60" />
 
     <Separator decorative class="mt-24" />
 

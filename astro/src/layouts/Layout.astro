@@ -76,7 +76,7 @@ const organization = {
   </head>
   <body>
     {/* First tab stop: jumps past the header; visible only while focused. Targets <main id="main"> on each page. */}
-    <a href="#main" class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-[60] focus-visible:rounded-full focus-visible:bg-card focus-visible:px-6 focus-visible:py-4 focus-visible:ring-2 focus-visible:ring-[var(--semantic-transparent-strong)]">{site.ui.skipToContent}</a>
+    <a href="#main" class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:start-4 focus-visible:z-[60] focus-visible:rounded-full focus-visible:bg-card focus-visible:px-6 focus-visible:py-4 focus-visible:ring-2 focus-visible:ring-[var(--semantic-transparent-strong)]">{site.ui.skipToContent}</a>
     <Header />
     <slot />
     <Footer />

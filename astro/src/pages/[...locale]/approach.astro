@@ -4,7 +4,7 @@ import CtaScene from "@/components/CtaScene.astro";
 import Words from "@/components/Words.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { getPage, getSite } from "@/lib/site";
+import { firstSentence, getPage, getSite } from "@/lib/site";
 
 const approach = await getPage("approach", Astro.currentLocale);
 const { work } = await getPage("home", Astro.currentLocale);
@@ -15,7 +15,7 @@ const projects = await getCollection("projects");
 const partners = work.featured.flatMap((id) => projects.filter((p) => p.id === id)).map((p) => {
   const t = p.data.title;
   const name = t.includes(" — ") ? t.split(" — ")[0]! : t.includes(" for ") ? t.split(" for ").at(-1)! : t;
-  const line = (p.data.excerpt ?? "").replace(/\.\.\.$/, "").split(/(?<=\.)\s/)[0] ?? "";
+  const line = firstSentence(p.data.excerpt);
   return { name, line, cover: p.data.cover };
 });
 // Scene length from the reference: 92vh per unit, 5 units of scrubbed video, 2.5 per partner, plus a
@@ -64,7 +64,7 @@ const videoShare = 5 / units;
         </div>
         {partners.map((p) => (
           <div class="absolute inset-0 opacity-0" data-layer="partner">
-            <div class="absolute inset-0 opacity-0" data-media>
+            <div class="absolute inset-0 opacity-0">
               <img src={p.cover.src} alt="" width={p.cover.width} height={p.cover.height} class="absolute inset-0 h-full w-full object-cover" />
               <div class="absolute inset-0 bg-black/35"></div>
             </div>
@@ -101,7 +101,7 @@ const videoShare = 5 / units;
 
 <style>
   .approach-hero {
-    background: linear-gradient(180deg, #280e01 0%, #182644 12%, #5a769f 32%, #87a1c4 52%, #c1d3e6 68%, #fdf8ea 88%, #fbf6ec 100%);
+    background: linear-gradient(180deg, var(--global-summer-900) 0%, var(--global-winter-800) 12%, var(--global-winter-500) 32%, var(--global-winter-400) 52%, var(--global-winter-300) 68%, #fdf8ea 88%, #fbf6ec 100%);
   }
   .hero-copy {
     color: #fff;

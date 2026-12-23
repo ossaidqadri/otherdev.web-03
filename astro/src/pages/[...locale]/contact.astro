@@ -6,7 +6,7 @@ import CopyButton from "@/components/CopyButton.astro";
 import CtaScene from "@/components/CtaScene.astro";
 import Faq from "@/components/Faq.svelte";
 import Testimonials from "@/components/Testimonials.astro";
-import Words from "@/components/Words.astro";
+import PageHero from "@/components/PageHero.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getPage, getSite } from "@/lib/site";
 import { Separator } from "@/lib/components/ui/separator";
@@ -15,12 +15,11 @@ const contact = await getPage("contact", Astro.currentLocale);
 const { team } = await getPage("about", Astro.currentLocale);
 const { clients } = await getPage("home", Astro.currentLocale);
 const { footer, ui } = await getSite(Astro.currentLocale);
-const STEP = 75;
 // The reference's two panels: a 6% tint, 16px corners, 32px padding, the title 64px above the first row.
-const card = "flex flex-1 flex-col gap-16 rounded-[var(--card-radius)] bg-[var(--semantic-transparent-weak)] p-[var(--card-padding)]";
+const card = "flex flex-1 flex-col gap-16 rounded-lg bg-surface p-[var(--card-padding)]";
 // A person or inbox: name over a 60% line, the way to reach them at the bottom right.
 const row = "flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4";
-const text = "text-[var(--semantic-text-primary)]";
+const text = "text-foreground";
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -32,12 +31,7 @@ const faqLd = {
   <main id="main">
     {/* Headline and sub fade up word by word on load, as on the services hero. */}
     <section class="contact-hero pt-[var(--container-navpadding)]" data-navbar-theme="dark">
-      <div class="site-container py-[var(--section-padding-lg)]">
-        <div class="flex max-w-[64rem] flex-col gap-y-[10px]" data-in>
-          <Words as="h1" text={contact.hero.heading} step={STEP} class="gap-x-[0.45em] gap-y-[0.1em]" word="type-mega-button" />
-          <Words text={contact.hero.sub} step={STEP} start={contact.hero.heading.split(/\s+/).length} class="gap-x-[0.45em] gap-y-[0.1em] opacity-40" word="type-mega-button" />
-        </div>
-      </div>
+      <PageHero heading={contact.hero.heading} sub={contact.hero.sub} />
     </section>
 
     <section data-navbar-theme="dark">
@@ -63,14 +57,14 @@ const faqLd = {
                   </div>
                 </div>
                 {o.address.length > 0 && (
-                  <a href={o.mapUrl} target="_blank" rel="noopener noreferrer" class={`type-heading-s mt-auto w-fit ${text}`}>
+                  <a href={o.mapUrl} target="_blank" rel="noopener noreferrer" class={`type-heading-s mt-auto w-fit relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2 ${text}`}>
                     {o.address.map((line) => <span class="block">{line}</span>)}
                     <span class="sr-only">{ui.opensInNewTab}</span>
                   </a>
                 )}
               </div>
               {o.photo && (
-                <div class="relative aspect-[4/3] overflow-hidden rounded-[var(--card-radius)]">
+                <div class="relative aspect-[4/3] overflow-hidden rounded-lg">
                   <Image src={o.photo.src} alt={o.photo.alt} width={800} height={600} widths={[480, 640, 800, 1280]} sizes="(min-width: 768px) 50vw, 100vw" fit="cover" loading="lazy" class="absolute inset-0 size-full object-cover" />
                 </div>
               )}
@@ -81,7 +75,7 @@ const faqLd = {
 
         <div class="flex flex-col gap-4 md:flex-row">
           <div class={card}>
-            <p class={`type-heading-m ${text}`}>{contact.foundersHeading}</p>
+            <h2 class={`type-heading-m ${text}`}>{contact.foundersHeading}</h2>
             <div class="flex flex-col gap-6">
               {team.map((m, i) => (
                 <div class="flex flex-col gap-6">
@@ -104,7 +98,7 @@ const faqLd = {
           </div>
 
           <div class={card}>
-            <p class={`type-heading-m ${text}`}>{contact.generalHeading}</p>
+            <h2 class={`type-heading-m ${text}`}>{contact.generalHeading}</h2>
             <div class="flex flex-col gap-6">
               {contact.general.map((g, i) => (
                 <div class="flex flex-col gap-6">
@@ -116,7 +110,7 @@ const faqLd = {
                     </div>
                     {g.copy && <CopyButton value={g.copy} class={`type-body-button-m ${text}`} />}
                     {g.link && (
-                      <a href={g.link.href} target="_blank" rel="noopener noreferrer" class={`type-body-button-m ${text}`}>
+                      <a href={g.link.href} target="_blank" rel="noopener noreferrer" class={`type-body-button-m relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2 ${text}`}>
                         {g.link.label}<span class="sr-only">{ui.opensInNewTab}</span>
                       </a>
                     )}

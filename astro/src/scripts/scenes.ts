@@ -11,7 +11,6 @@ import { gsap, ScrollTrigger } from "@/scripts/gsap";
 const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
 let lenis: Lenis | undefined;
-let page: gsap.MatchMedia | undefined;
 
 // Scrubbed scene video, as the reference builds it (read from its bundle). A video marked data-scrub-rise
 // (footer) rises from 45% below while its scene enters; once the scene is pinned (top at top), scroll plays
@@ -82,7 +81,7 @@ function scrubVideo(ctx: gsap.Context, video: HTMLVideoElement, scene: HTMLEleme
 }
 
 function initPage() {
-  page = gsap.matchMedia();
+  const page = gsap.matchMedia();
   page.add("(prefers-reduced-motion: no-preference)", (ctx) => {
     const cleanups: (() => void)[] = [];
     const root = document.documentElement;

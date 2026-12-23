@@ -31,6 +31,10 @@ function initWorkFilter() {
         const tags = item.dataset.tags?.split(",") ?? [];
         item.hidden = btn.dataset.filter !== "all" && !tags.includes(btn.dataset.filter);
       }
+      // Read out by screen readers: the list itself changes silently.
+      const status = controls.querySelector("[data-filter-status]");
+      const shown = list.querySelectorAll("[data-tags]:not([hidden])").length;
+      if (status) status.textContent = `${btn.textContent?.trim()}: ${shown.toLocaleString(document.documentElement.lang)}`;
     } else if (btn.dataset.setView) {
       list.dataset.view = btn.dataset.setView;
     }

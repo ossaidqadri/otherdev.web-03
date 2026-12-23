@@ -22,7 +22,7 @@
 			<p>{lead}</p>
 			<Collapsible.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="plain" size="bare" class="w-fit cursor-pointer text-left whitespace-normal opacity-40 transition-opacity duration-300 hover:opacity-60 focus-visible:opacity-60">
+					<Button {...props} variant="plain" size="bare" class="relative w-fit cursor-pointer text-start whitespace-normal pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-3 opacity-40 transition-opacity duration-300 hover:opacity-60 focus-visible:opacity-60">
 						{open ? less : more}
 					</Button>
 				{/snippet}
@@ -33,7 +33,7 @@
 		forceMount
 		class="grid min-w-0 grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] data-[state=open]:grid-rows-[1fr] data-[state=open]:opacity-100 md:flex-1"
 	>
-		<div class="min-h-0 overflow-hidden">
+		<div class="min-h-0 overflow-hidden" inert={!open}>
 			<div class="flex w-full max-w-[40rem] flex-col gap-14 max-md:pt-[var(--section-padding-sm)]">
 				{@render details?.()}
 			</div>

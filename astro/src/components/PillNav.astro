@@ -12,10 +12,11 @@ const { items = pill } = Astro.props;
 ---
 
 {/* Desktop only, as on the reference: phones get no floating section nav. */}
+{/* guard-ignore physical-side: centring, the same in both directions. */}
 <nav aria-label={ui.sectionsNav} class="pill-nav type-body-button-s fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 md:block" data-pill>
   <ul class="flex items-center rounded-full p-2 backdrop-blur-md">
     {items.map((p) => (
-      <li><Button href={`#${p.target}`} variant="spy" size="spy" class="flex">{p.label}</Button></li>
+      <li><Button href={`#${p.target}`} variant="spy" size="spy" class="flex focus-visible:opacity-100">{p.label}</Button></li>
     ))}
   </ul>
 </nav>
@@ -30,6 +31,12 @@ const { items = pill } = Astro.props;
     opacity: 0;
     translate: -50% 8px;
     pointer-events: none;
+  }
+  :global(html[data-pill-hidden]) .pill-nav:has(:global(:focus-visible)),
+  :global(html[data-nav-theme="footer"]) .pill-nav:has(:global(:focus-visible)) {
+    opacity: 1;
+    translate: -50% 0;
+    pointer-events: auto;
   }
   /* Black pill over light sections, light pill over dark ones; the motion layer sets data-pill-theme.
      --fg colours the items (Button variant "spy"). */

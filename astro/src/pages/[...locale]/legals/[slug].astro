@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import Words from "@/components/Words.astro";
-import { defaultLocale, isLocale, langOf } from "@/i18n/locales";
+import { defaultLocale, langOf } from "@/i18n/locales";
+import { liveLocales } from "@/i18n/paths";
 import Layout from "@/layouts/Layout.astro";
 import { getSite } from "@/lib/site";
 import { Separator } from "@/lib/components/ui/separator";
@@ -10,7 +11,7 @@ import { Separator } from "@/lib/components/ui/separator";
 export async function getStaticPaths() {
   const entries = await getCollection("legal");
   const slugs = entries.filter((e) => e.id.startsWith(`${defaultLocale}/`)).map((e) => e.id.slice(defaultLocale.length + 1));
-  const codes = (await getCollection("site")).map((e) => e.id).filter(isLocale);
+  const codes = await liveLocales();
   return codes.flatMap((locale) =>
     slugs.map((slug) => {
       const entry = entries.find((e) => e.id === `${locale}/${slug}`) ?? entries.find((e) => e.id === `${defaultLocale}/${slug}`);

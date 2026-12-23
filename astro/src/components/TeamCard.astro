@@ -34,8 +34,8 @@ const Tag = linkedin ? "a" : "div";
       </div>
     </Card>
   ) : (
-    <div class="relative aspect-[21/25] w-full rounded-[var(--card-radius)]">
-      <div class="absolute inset-0 overflow-hidden rounded-[var(--card-radius)]">
+    <div class="relative aspect-[21/25] w-full rounded-lg">
+      <div class="absolute inset-0 overflow-hidden rounded-lg">
         <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
       </div>
     </div>
@@ -47,7 +47,7 @@ const Tag = linkedin ? "a" : "div";
   {overlay ? (
     <div class="flex flex-col pt-3 pe-[var(--card-padding)] pb-[var(--card-padding)]">
       <div class="grid transition-[grid-template-rows] duration-300 ease-in-out md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] md:group-focus-visible:grid-rows-[1fr]">
-        <p class="type-body-paragraph-xs flex items-center gap-1 overflow-hidden pb-1 text-[var(--semantic-text-secondary)] md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+        <p class="type-body-paragraph-xs flex items-center gap-1 overflow-hidden pb-1 text-foreground-soft md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
           <span>{role}</span>
           {linkedin && (
             <>
@@ -63,7 +63,7 @@ const Tag = linkedin ? "a" : "div";
       <div class="md:grid">
         <p class="type-heading-s md:col-start-1 md:row-start-1 md:transition-opacity md:duration-300 md:group-hover:opacity-0 md:group-focus-visible:opacity-0">{name}</p>
         {bio && (
-          <p class="type-heading-s mt-1 line-clamp-3 text-[var(--semantic-text-secondary)] md:col-start-1 md:row-start-1 md:mt-0 md:text-[var(--semantic-text-primary)] md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">{bio}</p>
+          <p class="type-heading-s mt-1 line-clamp-3 text-foreground-soft md:col-start-1 md:row-start-1 md:mt-0 md:text-foreground md:opacity-0 md:transition-opacity md:duration-300 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">{bio}</p>
         )}
       </div>
     </div>
@@ -73,7 +73,7 @@ const Tag = linkedin ? "a" : "div";
       <p class="type-heading-m opacity-40">{role}</p>
       {bio && <p class="type-heading-s mt-2 opacity-40">{bio}</p>}
       {linkedin && (
-        <p class="type-body-paragraph-xs mt-2 inline-flex items-center gap-0.5 text-[var(--semantic-text-secondary)] md:hidden">
+        <p class="type-body-paragraph-xs mt-2 inline-flex items-center gap-0.5 text-foreground-soft md:hidden">
           {ui.readOnLinkedin}
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
         </p>

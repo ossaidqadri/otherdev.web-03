@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { getServices, getSite } from "@/lib/site";
+import { getPosts, getServices, getSite } from "@/lib/site";
 
 // https://llmstxt.org: a Markdown index of the site for language models, built from the same
 // content the pages render so it never drifts. Trailing slashes match the canonical URLs.
@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const abs = (path: string) => new URL(path.replace(/\/?$/, "/"), site).href;
   const md = (path: string) => new URL(`${path}.md`, site).href;
   const projects = (await getCollection("projects")).sort((a, b) => b.data.year - a.data.year);
-  const posts = (await getCollection("blog")).sort((a, b) => +b.data.publishedAt - +a.data.publishedAt);
+  const posts = await getPosts();
   const services = await getServices();
   const office = footer.offices[0];
 

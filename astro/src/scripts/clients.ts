@@ -1,11 +1,12 @@
 // Home client grid: every 2.6s one random visible cell swaps to another client, old tile fading
 // out (0.4s) then the new one in (0.5s), as the reference does. Incoming clients come from the
-// <template> pool and from cells hidden at this breakpoint. Pauses off screen and under reduced motion.
+// <template> pool and from cells hidden at this breakpoint. Pauses off screen, in a hidden tab and under reduced motion.
 const INTERVAL = 2600;
 
 function initClients() {
   const grid = document.querySelector<HTMLElement>("[data-clients]");
-  if (!grid || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!grid) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const pool = [...document.querySelectorAll<HTMLTemplateElement>("template[data-client-pool]")].map((t) => t.content.firstElementChild as HTMLElement);
   const cells = [...grid.children] as HTMLElement[];
   let last: HTMLElement | undefined;
@@ -13,6 +14,8 @@ function initClients() {
   const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 
   const swap = async () => {
+    // A hidden tab freezes animations but not timers, so queued swaps would all finish at once on return.
+    if (document.hidden || reduce.matches) return;
     const visible = cells.filter((c) => c.offsetParent !== null);
     const hidden = cells.filter((c) => c.offsetParent === null);
     if (!hidden.length && !pool.length) return;
