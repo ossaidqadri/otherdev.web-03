@@ -6,7 +6,6 @@
 	// Each answer opens in place and any number can be open: the row's dot grows in and the panel's height eases open,
 	// as on the reference. The trigger keeps its 32px padding closed and open; the panel is pulled up 24px and the
 	// item adds the 24px back, so only the answer's own height animates.
-	// text-base is a white colour here (global.css), and the focus ring takes the text colour.
 	let { items }: { items: { q: string; a: string }[] } = $props();
 </script>
 
@@ -15,7 +14,7 @@
 	{#each items as item, i (item.q)}
 		<Accordion.Item value={String(i)} class="w-full border-0 pb-6 not-last:border-b-0 data-open:bg-transparent">
 			<Accordion.Trigger
-				class="group w-full cursor-pointer items-center justify-start gap-0 border-0 p-0 py-8 text-base font-normal transition-none hover:no-underline focus-visible:text-foreground **:data-[slot=accordion-trigger-icon]:hidden!"
+				class="group w-full cursor-pointer items-center justify-start gap-0 border-0 p-0 py-8 text-base font-normal transition-none hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden!"
 			>
 				<RowDot />
 				<span class="type-heading-s text-foreground">{item.q}</span>

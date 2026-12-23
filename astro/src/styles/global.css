@@ -72,9 +72,6 @@
 	--color-foreground-soft: var(--semantic-text-secondary);
 	--color-inverse: var(--semantic-neutral-core);
 	--color-inverse-strong: var(--semantic-neutral-strong);
-	/* Looks like a mistake and is one: it makes `text-base` a white text colour, not a size. Kept because
-	   removing it makes the newsletter interest labels appear, which is the owner's call. */
-	--color-base: var(--global-base);
 	--radius-sm: calc(var(--radius) * 0.5);
 	--radius-md: calc(var(--radius) * 0.75);
 	--radius-lg: var(--radius);
