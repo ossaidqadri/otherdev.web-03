@@ -47,7 +47,6 @@ const KNOWN: Known[] = [
 	{ rule: "color-contrast", selector: "pre[data-language]", path: "/blog/static-typing/", why: "the code highlight theme's colours" },
 	{ rule: "target-size", selector: "footer [data-copy]", why: "footer email and phone are 16px tall, 4px apart" },
 	{ check: "/blog/ no horizontal overflow at 768", problem: /^page is 77\dpx/, why: "the featured post's cover column is fixed width" },
-	{ check: "/approach/ reduced motion", problem: /can't be seen/, why: "with reduced motion the scene's layers stack on top of each other" },
 ];
 const seen = new Set<Known>();
 
@@ -452,6 +451,25 @@ const controls: Task = async (page, check) => {
 			problems.push(...(await settles(attribute(page, question, "aria-expanded"), "false", `question ${index + 1} open after Space`)));
 		}
 		return problems;
+	});
+	await check("/contact/ keyboard: the quotes move and don't start by themselves with reduced motion", async () => {
+		const quotes = "[data-slot=carousel]";
+		const shown = attribute(page, `${quotes} [data-active]`, "aria-label");
+		await page.run("scrollintoview", quotes);
+		const first = await shown();
+		await press(page, `${quotes} [data-slot=carousel-next]`, "Enter");
+		const moved = await settles(async () => (await shown()) !== first, true, "next quote shown");
+		await press(page, `${quotes} [data-slot=carousel-previous]`, "Enter");
+		const back = await settles(shown, first, "quote after Previous");
+		return [...((await attribute(page, quotes, "data-playing")()) === null ? [] : ["playing"]), ...moved, ...back];
+	});
+
+	await page.visit("/about/");
+	await check("/about/ header follows the page with reduced motion", async () => {
+		const theme = attribute(page, "html", "data-nav-theme");
+		const top = await theme();
+		await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+		return settles(async () => (await theme()) !== top, true, "header changed over the footer");
 	});
 
 	await page.visit(CASE_STUDY);
