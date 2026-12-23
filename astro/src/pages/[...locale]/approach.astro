@@ -26,7 +26,9 @@ const videoShare = 5 / units;
 ---
 
 <Layout page="approach" description={approach.heading}>
-  <main id="main">
+  <main id="main" class="relative">
+    {/* With reduced motion the pale half of the sky scrolls under the header, which turns dark for it. */}
+    <div class="still-tone pointer-events-none absolute inset-x-0 top-[45svh] hidden h-[75svh]" data-navbar-theme="dark"></div>
     {/* Pinned 200vh hero on the home sky; past halfway (data-on) the copy and pill turn dark over 0.5s. */}
     <section class="approach-hero relative h-[200vh]" data-navbar-theme="light" data-scene="approach-hero" data-on-at="0.5">
       <div class="sticky top-0 flex h-svh flex-col pt-[var(--container-navpadding)]">
@@ -39,10 +41,10 @@ const videoShare = 5 / units;
 
     <section class="approach-scene relative" data-scrub-scene style={`height: ${100 + UNIT * units}vh`} data-approach data-video-share={videoShare.toFixed(4)}>
       {/* Header colour: dark over the video, light over the partners. */}
-      <div class="pointer-events-none absolute inset-x-0 top-0" style={`height: ${UNIT * 5}vh`} data-navbar-theme="dark"></div>
-      <div class="pointer-events-none absolute inset-x-0" style={`top: ${UNIT * 5}vh; height: ${100 + UNIT * 2.5 * partners.length}vh`} data-navbar-theme="light"></div>
-      <div class="sticky top-0 h-svh w-full overflow-hidden">
-        <div class="absolute inset-0 opacity-0" data-layer="video">
+      <div class="scene-tone pointer-events-none absolute inset-x-0 top-0" style={`height: ${UNIT * 5}vh`} data-navbar-theme="dark"></div>
+      <div class="scene-tone pointer-events-none absolute inset-x-0" style={`top: ${UNIT * 5}vh; height: ${100 + UNIT * 2.5 * partners.length}vh`} data-navbar-theme="light"></div>
+      <div class="scene-stage sticky top-0 h-svh w-full overflow-hidden">
+        <div class="absolute inset-0 opacity-0" data-layer="video" data-navbar-theme="light">
           <video
             class="absolute inset-0 h-full w-full object-cover"
             src="https://media.otherdev.com/site/video/approach-scrub.mp4"
@@ -92,6 +94,20 @@ const videoShare = 5 / units;
             </div>
           </div>
         </div>
+        {/* With reduced motion the scene above does not play: the same partners, one under the other. */}
+        <div class="partners-still hidden text-white" data-navbar-theme="light">
+          <h2 class="site-container type-hero py-[var(--section-padding-lg)]">{approach.projectsHeading}</h2>
+          {partners.map((p) => (
+            <div class="relative flex min-h-[80svh] flex-col justify-end py-16">
+              <img src={p.cover.src} alt="" width={p.cover.width} height={p.cover.height} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+              <div class="absolute inset-0 bg-black/35"></div>
+              <div class="site-container relative flex w-full flex-col gap-6">
+                <h3 class="type-hero">{p.name}</h3>
+                <p class="type-heading-m md:max-w-[32rem]">{p.line}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -127,11 +143,39 @@ const videoShare = 5 / units;
     .approach-scene {
       height: auto !important;
     }
-    .approach-scene [data-layer],
-    .approach-scene [data-step],
-    .approach-scene [data-name],
-    .approach-scene [data-line] {
-      opacity: 1 !important;
+    .scene-tone,
+    .approach-scene :is([data-layer="partner"], [data-layer="partner-copy"]) {
+      display: none;
+    }
+    .partners-still,
+    .still-tone {
+      display: block;
+    }
+    .scene-stage {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+    /* The video never plays, so the steps sit on the dark the scene ends in. */
+    .approach-scene {
+      background: linear-gradient(180deg, #fbf6ec 0, var(--global-autumn-900) 50svh);
+    }
+    .approach-scene video {
+      display: none;
+    }
+    .approach-scene [data-layer="video"] {
+      position: relative;
+      padding-top: 40svh;
+      opacity: 1;
+    }
+    .approach-scene [data-step] {
+      position: relative;
+      min-height: 60svh;
+      opacity: 1;
+    }
+    .approach-hero .scroll-pill {
+      color: var(--semantic-text-primary);
+      background: var(--semantic-transparent-weak);
     }
   }
 </style>
