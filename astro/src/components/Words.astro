@@ -1,5 +1,6 @@
 ---
 import type { HTMLTag } from "astro/types";
+import { wordsOf } from "@/i18n/words";
 
 // Text split into word spans laid out with flex gaps (tighter than a space, as on the reference),
 // each fading up in turn (`hero-word-in` in global.css). Words start hidden and play once an
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { text, as: Tag = "p", class: className, word, step = 100, start = 0, ...rest } = Astro.props;
-const words = text.split(/\s+/).filter(Boolean);
+const words = wordsOf(text, Astro.currentLocale);
 ---
 
 <Tag class:list={["words flex flex-wrap items-center", className]} {...rest}>
